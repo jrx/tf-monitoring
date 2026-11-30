@@ -467,7 +467,8 @@
             "renameByName": {
               "severity": "Severity",
               "facility": "Facility",
-              "Value": "Count"
+              "Value": "Count",
+              "Value #A": "Count"
             },
             "indexByName": {}
           }
@@ -659,7 +660,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "topk(10, sum by (user) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.user\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ end }}` | user != `` [$__range])))",
+          "expr": "topk(10, sum by (user) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.user\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else }}{{ .payload_userId }}{{ end }}` | user != `` [$__range])))",
           "queryType": "instant",
           "format": "table",
           "refId": "A"
@@ -729,7 +730,8 @@
             },
             "renameByName": {
               "user": "User",
-              "Value": "Events"
+              "Value": "Events",
+              "Value #A": "Events"
             },
             "indexByName": {}
           }
@@ -782,7 +784,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "topk(20, sum by (user, eventName) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ end }}` | user != `` [$__range])))",
+          "expr": "topk(20, sum by (user, eventName) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else }}{{ .payload_userId }}{{ end }}` | user != `` [$__range])))",
           "queryType": "instant",
           "format": "table",
           "refId": "A"
@@ -853,7 +855,8 @@
             "renameByName": {
               "user": "User",
               "eventName": "Event",
-              "Value": "Count"
+              "Value": "Count",
+              "Value #A": "Count"
             },
             "indexByName": {}
           }
@@ -893,7 +896,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "topk(20, sum by (user, eventName) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.user\\.(credentials|api|mfa)\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ end }}` | user != `` [$__range])))",
+          "expr": "topk(20, sum by (user, eventName) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.user\\.(credentials|api|mfa)\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else }}{{ .payload_userId }}{{ end }}` | user != `` [$__range])))",
           "queryType": "instant",
           "format": "table",
           "refId": "A"
@@ -964,7 +967,8 @@
             "renameByName": {
               "user": "User",
               "eventName": "Event",
-              "Value": "Count"
+              "Value": "Count",
+              "Value #A": "Count"
             },
             "indexByName": {}
           }
@@ -1063,7 +1067,7 @@
       "id": 19,
       "type": "table",
       "title": "Most-touched workflows",
-      "description": "Workflows with the most audit activity, attributed to the user who triggered each event; (trigger) = event with no user, in practice a workflow.executed run started by a trigger. User is the email, or userId when audit messages are anonymized.",
+      "description": "Workflows with the most audit activity, attributed to the user who triggered each event; (trigger) = run started by a trigger, no user. User is the email, or userId when audit messages are anonymized.",
       "datasource": {
         "type": "loki",
         "uid": "loki"
@@ -1080,7 +1084,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "topk(15, sum by (user, payload_workflowName, eventName) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.workflow\\..*` | payload_workflowName != `` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ else }}(trigger){{ end }}` [$__range])))",
+          "expr": "topk(15, sum by (user, payload_workflowName, eventName) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.workflow\\..*` | payload_workflowName != `` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else if .payload_userId }}{{ .payload_userId }}{{ else }}(trigger){{ end }}` [$__range])))",
           "queryType": "instant",
           "format": "table",
           "refId": "A"
@@ -1152,7 +1156,8 @@
               "user": "User",
               "payload_workflowName": "Workflow",
               "eventName": "Event",
-              "Value": "Count"
+              "Value": "Count",
+              "Value #A": "Count"
             },
             "indexByName": {}
           }
@@ -1408,7 +1413,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "topk(20, sum by (user, eventName, payload_executionId) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.execution\\..*` | payload_executionId != `` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ else }}(no user){{ end }}` [$__range])))",
+          "expr": "topk(20, sum by (user, eventName, payload_executionId) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\.execution\\..*` | payload_executionId != `` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else if .payload_userId }}{{ .payload_userId }}{{ else }}(no user){{ end }}` [$__range])))",
           "queryType": "instant",
           "format": "table",
           "refId": "A"
@@ -1481,7 +1486,8 @@
               "user": "User",
               "payload_executionId": "Execution ID",
               "Value": "Reveals",
-              "eventName": "Event"
+              "eventName": "Event",
+              "Value #A": "Reveals"
             },
             "indexByName": {}
           }
@@ -1517,7 +1523,7 @@
       "id": 29,
       "type": "timeseries",
       "title": "MCP events",
-      "description": "mcp.tool.called / mcp.oauth.completed / mcp.access.updated and any other n8n.audit.mcp.* events.",
+      "description": "mcp.tool.called / mcp.oauth.completed and other n8n.audit.mcp.* events.",
       "datasource": {
         "type": "loki",
         "uid": "loki"
@@ -1580,7 +1586,7 @@
       "id": 30,
       "type": "table",
       "title": "MCP tool calls by user & client",
-      "description": "Top 20 (user, tool, client, auth, status) for n8n.audit.mcp.tool.called. Client name is self-reported by the MCP client; Client ID (the OAuth client registered with this instance, set for OAuth calls only) and Auth (oauth / api_key) identify it. User falls back to userId when emails are anonymized. (no user) = event carried no email or userId.",
+      "description": "Top 20 (user, tool, client, status) for n8n.audit.mcp.tool.called. User falls back to userId when emails are anonymized. (no user) = event carried no email or userId.",
       "datasource": {
         "type": "loki",
         "uid": "loki"
@@ -1597,7 +1603,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "topk(20, sum by (user, payload_toolName, payload_clientName, payload_clientId, payload_authType, payload_status) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=`n8n.audit.mcp.tool.called` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ else }}(no user){{ end }}` [$__range])))",
+          "expr": "topk(20, sum by (user, payload_toolName, payload_clientName, payload_status) (count_over_time({source=\"n8n-log-streaming\"} | json | eventName=`n8n.audit.mcp.tool.called` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else if .payload_userId }}{{ .payload_userId }}{{ else }}(no user){{ end }}` [$__range])))",
           "queryType": "instant",
           "format": "table",
           "refId": "A"
@@ -1669,10 +1675,9 @@
               "user": "User",
               "payload_toolName": "Tool",
               "payload_clientName": "Client",
-              "payload_clientId": "Client ID",
-              "payload_authType": "Auth",
               "payload_status": "Status",
-              "Value": "Count"
+              "Value": "Count",
+              "Value #A": "Count"
             },
             "indexByName": {}
           }
@@ -1695,7 +1700,7 @@
       "id": 31,
       "type": "timeseries",
       "title": "Role mapping & authorization rejections",
-      "description": "role-mapping.* (roles-resolved, rule.created / updated / deleted, rules.bulk-deleted) and credentials.authorize.rejected.",
+      "description": "role-mapping.* (roles-resolved, rule.created/updated) and credentials.authorize.rejected.",
       "datasource": {
         "type": "loki",
         "uid": "loki"
@@ -1788,7 +1793,7 @@
             "type": "loki",
             "uid": "loki"
           },
-          "expr": "{source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userId }}{{ .payload_userId }}{{ end }}` | line_format \"{{if .user}}{{.user}}{{else}}(no user){{end}}  [{{.severity}}] {{.eventName}}{{if .payload_workflowName}}  workflow=\\\"{{.payload_workflowName}}\\\"{{end}}{{if .payload_credentialName}}  credential=\\\"{{.payload_credentialName}}\\\"{{end}}{{if .payload_executionId}}  exec={{.payload_executionId}}{{end}}{{if .payload_instanceType}}  instance={{.payload_instanceType}}/{{.payload_instanceRole}}{{end}}\"",
+          "expr": "{source=\"n8n-log-streaming\"} | json | eventName=~`n8n\\.audit\\..*` | label_format user=`{{ if and .payload__email (ne .payload__email \"*\") }}{{ .payload__email }}{{ else if .payload_userEmail }}{{ .payload_userEmail }}{{ else }}{{ .payload_userId }}{{ end }}` | line_format \"{{if .user}}{{.user}}{{else}}(no user){{end}}  [{{.severity}}] {{.eventName}}{{if .payload_workflowName}}  workflow=\\\"{{.payload_workflowName}}\\\"{{end}}{{if .payload_credentialName}}  credential=\\\"{{.payload_credentialName}}\\\"{{end}}{{if .payload_executionId}}  exec={{.payload_executionId}}{{end}}{{if .payload_instanceType}}  instance={{.payload_instanceType}}/{{.payload_instanceRole}}{{end}}\"",
           "refId": "A",
           "queryType": "range"
         }

@@ -672,7 +672,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "((sum by (workflow_id, workflow_name) (((increase(n8n_workflow_success_total{job=\"$job\"}[$__range]) and n8n_workflow_success_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_success_total{job=\"$job\"}[$__range]) unless n8n_workflow_success_total{job=\"$job\"} offset $__range)))) / (sum by (workflow_id, workflow_name) (((increase(n8n_workflow_started_total{job=\"$job\"}[$__range]) and n8n_workflow_started_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_started_total{job=\"$job\"}[$__range]) unless n8n_workflow_started_total{job=\"$job\"} offset $__range))))) and on (workflow_id, workflow_name) topk(10, sum by (workflow_id, workflow_name) (((increase(n8n_workflow_started_total{job=\"$job\"}[$__range]) and n8n_workflow_started_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_started_total{job=\"$job\"}[$__range]) unless n8n_workflow_started_total{job=\"$job\"} offset $__range))))",
+          "expr": "clamp_max(((sum by (workflow_id, workflow_name) (((increase(n8n_workflow_success_total{job=\"$job\"}[$__range]) and n8n_workflow_success_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_success_total{job=\"$job\"}[$__range]) unless n8n_workflow_success_total{job=\"$job\"} offset $__range)))) / (sum by (workflow_id, workflow_name) (((increase(n8n_workflow_started_total{job=\"$job\"}[$__range]) and n8n_workflow_started_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_started_total{job=\"$job\"}[$__range]) unless n8n_workflow_started_total{job=\"$job\"} offset $__range))))) and on (workflow_id, workflow_name) topk(10, sum by (workflow_id, workflow_name) (((increase(n8n_workflow_started_total{job=\"$job\"}[$__range]) and n8n_workflow_started_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_started_total{job=\"$job\"}[$__range]) unless n8n_workflow_started_total{job=\"$job\"} offset $__range)))), 1)",
           "refId": "B",
           "instant": true,
           "range": false,
@@ -831,7 +831,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "((sum by (workflow_id, workflow_name) (((increase(n8n_workflow_failed_total{job=\"$job\"}[$__range]) and n8n_workflow_failed_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_failed_total{job=\"$job\"}[$__range]) unless n8n_workflow_failed_total{job=\"$job\"} offset $__range)))) / (sum by (workflow_id, workflow_name) (((increase(n8n_workflow_started_total{job=\"$job\"}[$__range]) and n8n_workflow_started_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_started_total{job=\"$job\"}[$__range]) unless n8n_workflow_started_total{job=\"$job\"} offset $__range))))) and on (workflow_id, workflow_name) topk(10, sum by (workflow_id, workflow_name) (((increase(n8n_workflow_failed_total{job=\"$job\"}[$__range]) and n8n_workflow_failed_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_failed_total{job=\"$job\"}[$__range]) unless n8n_workflow_failed_total{job=\"$job\"} offset $__range))) > 0)",
+          "expr": "clamp_max(((sum by (workflow_id, workflow_name) (((increase(n8n_workflow_failed_total{job=\"$job\"}[$__range]) and n8n_workflow_failed_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_failed_total{job=\"$job\"}[$__range]) unless n8n_workflow_failed_total{job=\"$job\"} offset $__range)))) / (sum by (workflow_id, workflow_name) (((increase(n8n_workflow_started_total{job=\"$job\"}[$__range]) and n8n_workflow_started_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_started_total{job=\"$job\"}[$__range]) unless n8n_workflow_started_total{job=\"$job\"} offset $__range))))) and on (workflow_id, workflow_name) topk(10, sum by (workflow_id, workflow_name) (((increase(n8n_workflow_failed_total{job=\"$job\"}[$__range]) and n8n_workflow_failed_total{job=\"$job\"} offset $__range) or (last_over_time(n8n_workflow_failed_total{job=\"$job\"}[$__range]) unless n8n_workflow_failed_total{job=\"$job\"} offset $__range))) > 0), 1)",
           "refId": "B",
           "instant": true,
           "range": false,
@@ -897,6 +897,10 @@
               {
                 "id": "decimals",
                 "value": 0
+              },
+              {
+                "id": "noValue",
+                "value": "0"
               }
             ]
           }
@@ -923,7 +927,8 @@
             "excludeByName": {
               "Time": true,
               "__name__": true,
-              "job": true
+              "job": true,
+              "Value #A": true
             },
             "renameByName": {
               "workflow_name": "Workflow",
@@ -1047,7 +1052,8 @@
             "excludeByName": {
               "Time": true,
               "__name__": true,
-              "job": true
+              "job": true,
+              "Value #A": true
             },
             "renameByName": {
               "workflow_name": "Workflow",
